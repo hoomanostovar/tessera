@@ -1,45 +1,34 @@
 <div align="center">
 
-<br />
+<a href="https://github.com/hoomanostovar/tessera/releases/latest">
+  <img src="./docs/hero-banner.svg" alt="Tessera — PrivateLM-Mesh" width="100%" />
+</a>
 
-# ✦ PrivateLM-Mesh ✦
+<br /><br />
 
-*A quiet constellation of your own devices—weaving desktops, laptops, tablets, and phones into one private intelligence.*
-
-<br />
-
-[![Release](https://img.shields.io/badge/Release-v1.4.0-6366f1?style=for-the-badge&logo=github&labelColor=0f172a)](https://github.com/hoomanostovar/tessera/releases/latest)
-[![Platforms](https://img.shields.io/badge/Windows_%7C_macOS_%7C_Linux_%7C_Android_%7C_iOS-38bdf8?style=for-the-badge&labelColor=0f172a)](https://github.com/hoomanostovar/tessera/releases/latest)
-[![License](https://img.shields.io/badge/License-MIT-a855f7?style=for-the-badge&labelColor=0f172a)](./LICENSE)
+[![Release](https://img.shields.io/badge/Release-v1.4.0-6366f1?style=for-the-badge&logo=github&labelColor=0b1120)](https://github.com/hoomanostovar/tessera/releases/latest)
+[![Platforms](https://img.shields.io/badge/Windows_%7C_macOS_%7C_Linux_%7C_Android_%7C_iOS-38bdf8?style=for-the-badge&labelColor=0b1120)](https://github.com/hoomanostovar/tessera/releases/latest)
+[![License](https://img.shields.io/badge/License-MIT-a855f7?style=for-the-badge&labelColor=0b1120)](./LICENSE)
 
 <br />
 
-`Local-First` &nbsp;·&nbsp; `Peer-to-Peer RPC` &nbsp;·&nbsp; `WAN / 5G Sub-Clusters` &nbsp;·&nbsp; `Hermes-Lite Agents` &nbsp;·&nbsp; `Zero Cloud`
-
-<br />
+*Unite your desktops, laptops, tablets, and phones into a single sovereign inference mesh—pooling memory and compute over LAN, USB-C ADB, Wi-Fi, 5G, or overlay VPNs with zero cloud dependency.*
 
 </div>
 
----
+<br />
 
-```
-        ◌  Home Sub-Cluster (< 24 ms)                       ◌  Away Sub-Cluster (WAN / 5G / VPN)
-   ┌───────────────────────────────────────┐           ┌───────────────────────────────────────┐
-   │  ◈ Workstation      ◈ Studio Mac      │           │  ◇ Mobile 5G        ◇ Remote Node     │
-   │  [═════════════] ─▶ [═════════════]   │ ════════▶ │  [═══════════] ───▶ [═══════════]     │
-   │   L00 – L18          L19 – L31        │  1x / tok │   L32 – L37          L38 – L40        │
-   └───────────────────────────────────────┘           └───────────────────────────────────────┘
-```
+<div align="center">
+  <img src="./docs/mesh-constellation.svg" alt="Home and Away Sub-Cluster Constellation" width="100%" />
+</div>
 
-<p align="center">
-  <em>PrivateLM-Mesh pools memory and compute across your personal hardware over LAN, USB-C ADB, Wi-Fi, 5G, or overlay VPNs—splitting GGUF models layer-by-layer with <code>llama.cpp</code> RPC so models larger than any single device can breathe at home.</em>
-</p>
+<br />
 
 ---
 
-## ◈ Latest Build · `v1.4.0`
+## ◈ Latest Release · `v1.4.0`
 
-Download the published multiplatform artifacts from [**GitHub Releases (`v1.4.0`)**](https://github.com/hoomanostovar/tessera/releases/tag/v1.4.0):
+Download the latest multiplatform builds from [**GitHub Releases (`v1.4.0`)**](https://github.com/hoomanostovar/tessera/releases/tag/v1.4.0):
 
 | Platform | Inference & Role | Artifact |
 | :--- | :--- | :--- |
@@ -50,16 +39,18 @@ Download the published multiplatform artifacts from [**GitHub Releases (`v1.4.0`
 | **Headless Rust Daemon** | Background worker & discovery &nbsp;·&nbsp; *Windows / Linux / macOS* | [`windows-x64.zip`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/privatelm-mesh-daemon-windows-x64.zip) · [`linux-x64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/privatelm-mesh-daemon-linux-x64.tar.gz) · [`macos-arm64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/privatelm-mesh-daemon-macos-arm64.tar.gz) |
 | **Standalone RPC Server** | `llama.cpp` RPC worker &nbsp;·&nbsp; *Linux / macOS* | [`rpc-server-linux-x64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/rpc-server-linux-x64.tar.gz) · [`rpc-server-macos-arm64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/rpc-server-macos-arm64.tar.gz) |
 
+<br />
+
 ---
 
-## ⊹ Architecture of the Mesh
+## ⊹ Capabilities
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
 ### ⟡ Unified Peer-to-Peer Mesh
-- **Instant Mode Switching** — Move between **Unified Mesh Pool**, **Passive Worker**, and **Local Only** without restarting.
+- **Instant Mode Switching** — Transition between **Unified Mesh Pool**, **Passive Worker**, and **Local Only** without restarting.
 - **Equal-Peer Resource Pooling** — Devices lend memory over RPC (`50052`) while coordinating inference (`50051`) from any screen.
 - **Serial Mesh & Pre-Flight Checks** — Improved serial mesh inference with TCP pre-flight verification so offline peers are excluded gracefully.
 - **Headless Rust Daemon** — Run [`privatelm-mesh-daemon`](crates/privatelm-mesh-daemon/README.md) on dedicated Windows, Linux, or macOS workers with zero UI overhead.
@@ -95,10 +86,14 @@ Download the published multiplatform artifacts from [**GitHub Releases (`v1.4.0`
 </tr>
 </table>
 
+<br />
+
 ### ◇ Chat Craft & On-Device Mobile
 - **Reasoning Effort & Thinking Toggle** — Choose `Off` · `Low` · `Medium` · `High` per turn and reveal or hide `<think>...</think>` traces.
 - **Context Compaction (`/compact`)** — Distills long conversations into `<CONTEXT_SUMMARY>` while keeping recent turns intact and clearing KV cache slots.
 - **GGUF, LiteRT & Mobile Diffusion** — Separates multi-device GGUF clusters from Android on-device LiteRT bundles, alongside local Stable Diffusion image generation on Android.
+
+<br />
 
 ---
 
@@ -113,7 +108,7 @@ Download the published multiplatform artifacts from [**GitHub Releases (`v1.4.0`
 > - RPC splits a single model across devices; it does not distribute separate chat requests across independent model copies. LiteRT models use Android's on-device runtime instead of the RPC pool.
 > - Use RPC and mesh ports only on a trusted network; the RPC protocol does not authenticate peers.
 
----
+<br />
 
 <details>
 <summary><strong>🛠️ Build from Source (Windows & Android)</strong></summary>
@@ -158,7 +153,9 @@ The Android Vulkan build needs host shader tools (installed by the Linux CI job)
 ---
 
 <div align="center">
+<br />
 
 [Architecture & Ports](ARCHITECTURE.md) &nbsp;·&nbsp; [Headless Rust Daemon](crates/privatelm-mesh-daemon/README.md) &nbsp;·&nbsp; [MIT License](LICENSE)
 
+<br />
 </div>
