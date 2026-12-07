@@ -1,71 +1,129 @@
-# PrivateLM-Mesh
+<div align="center">
 
-[![Release](https://img.shields.io/badge/Release-v1.4.0-blue?style=for-the-badge&logo=github)](https://github.com/hoomanostovar/tessera/releases/latest)
-[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Android%20%7C%20macOS%20%7C%20Linux%20%7C%20iOS-brightgreen?style=for-the-badge)](https://github.com/hoomanostovar/tessera/releases/latest)
-[![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](./LICENSE)
+<br />
 
-PrivateLM-Mesh is a cross-platform Flutter app for running GGUF models on your own devices. You can run a model on one computer or use `llama.cpp` RPC workers to share the load across Windows, macOS, Linux, and Android devices—over a trusted LAN, USB-C ADB, or WAN/Overlay VPN.
+# ✦ PrivateLM-Mesh ✦
 
-## Latest build (v1.4.0)
+*A quiet constellation of your own devices—weaving desktops, laptops, tablets, and phones into one private intelligence.*
 
-Download the published builds from [GitHub Releases (`v1.4.0`)](https://github.com/hoomanostovar/tessera/releases/tag/v1.4.0):
+<br />
 
-| Platform | Backend / Role | Asset |
+[![Release](https://img.shields.io/badge/Release-v1.4.0-6366f1?style=for-the-badge&logo=github&labelColor=0f172a)](https://github.com/hoomanostovar/tessera/releases/latest)
+[![Platforms](https://img.shields.io/badge/Windows_%7C_macOS_%7C_Linux_%7C_Android_%7C_iOS-38bdf8?style=for-the-badge&labelColor=0f172a)](https://github.com/hoomanostovar/tessera/releases/latest)
+[![License](https://img.shields.io/badge/License-MIT-a855f7?style=for-the-badge&labelColor=0f172a)](./LICENSE)
+
+<br />
+
+`Local-First` &nbsp;·&nbsp; `Peer-to-Peer RPC` &nbsp;·&nbsp; `WAN / 5G Sub-Clusters` &nbsp;·&nbsp; `Hermes-Lite Agents` &nbsp;·&nbsp; `Zero Cloud`
+
+<br />
+
+</div>
+
+---
+
+```
+        ◌  Home Sub-Cluster (< 24 ms)                       ◌  Away Sub-Cluster (WAN / 5G / VPN)
+   ┌───────────────────────────────────────┐           ┌───────────────────────────────────────┐
+   │  ◈ Workstation      ◈ Studio Mac      │           │  ◇ Mobile 5G        ◇ Remote Node     │
+   │  [═════════════] ─▶ [═════════════]   │ ════════▶ │  [═══════════] ───▶ [═══════════]     │
+   │   L00 – L18          L19 – L31        │  1x / tok │   L32 – L37          L38 – L40        │
+   └───────────────────────────────────────┘           └───────────────────────────────────────┘
+```
+
+<p align="center">
+  <em>PrivateLM-Mesh pools memory and compute across your personal hardware over LAN, USB-C ADB, Wi-Fi, 5G, or overlay VPNs—splitting GGUF models layer-by-layer with <code>llama.cpp</code> RPC so models larger than any single device can breathe at home.</em>
+</p>
+
+---
+
+## ◈ Latest Build · `v1.4.0`
+
+Download the published multiplatform artifacts from [**GitHub Releases (`v1.4.0`)**](https://github.com/hoomanostovar/tessera/releases/tag/v1.4.0):
+
+| Platform | Inference & Role | Artifact |
 | :--- | :--- | :--- |
-| **Windows (x64)** | Vulkan / CUDA / CPU AVX2 · Unified Mesh / Coordinator / Worker | [`PrivateLM-Mesh-Windows-x64.zip`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/PrivateLM-Mesh-Windows-x64.zip) |
-| **Android (APK)** | Vulkan / CPU NEON / LiteRT · Unified Mesh / Coordinator / Worker | [`PrivateLM-Mesh-Android.apk`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/PrivateLM-Mesh-Android.apk) |
-| **macOS (Apple Silicon)** | Apple Metal · Unified Mesh / Coordinator / Worker | [`PrivateLM-Mesh-macOS.zip`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/PrivateLM-Mesh-macOS.zip) |
-| **Linux (x64)** | Vulkan / CUDA / CPU · Unified Mesh / Coordinator / Worker | [`PrivateLM-Mesh-Linux-x64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/PrivateLM-Mesh-Linux-x64.tar.gz) |
-| **Headless Rust Daemon** | Background worker & discovery (`Windows` / `Linux` / `macOS`) | [`privatelm-mesh-daemon-windows-x64.zip`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/privatelm-mesh-daemon-windows-x64.zip) · [`linux-x64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/privatelm-mesh-daemon-linux-x64.tar.gz) · [`macos-arm64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/privatelm-mesh-daemon-macos-arm64.tar.gz) |
-| **Standalone RPC Server** | `llama.cpp` RPC worker (`Linux` / `macOS`) | [`rpc-server-linux-x64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/rpc-server-linux-x64.tar.gz) · [`rpc-server-macos-arm64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/rpc-server-macos-arm64.tar.gz) |
+| **Windows (x64)** | Vulkan · CUDA · CPU AVX2 &nbsp;·&nbsp; *Unified / Coordinator / Worker* | [`PrivateLM-Mesh-Windows-x64.zip`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/PrivateLM-Mesh-Windows-x64.zip) |
+| **Android (APK)** | Vulkan · CPU NEON · LiteRT &nbsp;·&nbsp; *Unified / Coordinator / Worker* | [`PrivateLM-Mesh-Android.apk`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/PrivateLM-Mesh-Android.apk) |
+| **macOS (Apple Silicon)** | Apple Metal &nbsp;·&nbsp; *Unified / Coordinator / Worker* | [`PrivateLM-Mesh-macOS.zip`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/PrivateLM-Mesh-macOS.zip) |
+| **Linux (x64)** | Vulkan · CUDA · CPU &nbsp;·&nbsp; *Unified / Coordinator / Worker* | [`PrivateLM-Mesh-Linux-x64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/PrivateLM-Mesh-Linux-x64.tar.gz) |
+| **Headless Rust Daemon** | Background worker & discovery &nbsp;·&nbsp; *Windows / Linux / macOS* | [`windows-x64.zip`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/privatelm-mesh-daemon-windows-x64.zip) · [`linux-x64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/privatelm-mesh-daemon-linux-x64.tar.gz) · [`macos-arm64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/privatelm-mesh-daemon-macos-arm64.tar.gz) |
+| **Standalone RPC Server** | `llama.cpp` RPC worker &nbsp;·&nbsp; *Linux / macOS* | [`rpc-server-linux-x64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/rpc-server-linux-x64.tar.gz) · [`rpc-server-macos-arm64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/rpc-server-macos-arm64.tar.gz) |
 
-## Features
+---
 
-### Distributed Mesh & Serial Inference
-- **Unified Mesh Pool, Passive Worker & Local Only**: Switch modes on the fly without restarting. In Unified Mesh Pool mode, devices both lend memory over RPC (`50052`) and coordinate inference (`50051`).
-- **Serial Mesh Inference & Pre-Flight Checks**: Improved serial mesh coordination across desktop and Android (`llama.cpp` RPC), with TCP pre-flight verification so unreachable workers are excluded cleanly before starting inference.
-- **Headless Rust Daemon**: Run [`privatelm-mesh-daemon`](crates/privatelm-mesh-daemon/README.md) on dedicated Windows, Linux, or macOS worker nodes without launching the full Flutter UI.
+## ⊹ Architecture of the Mesh
 
-### WAN / 5G Sub-Cluster Pooling & Roaming Failover
-- **Cross-Network & Overlay VPN Pooling**: Connect peers over LAN, USB-C ADB, Wi-Fi, 5G/LTE hotspots, or Overlay VPNs (Tailscale, WireGuard, ZeroTier).
-- **Locality-Aware Sub-Cluster Ordering**: Places the **Home Sub-Cluster** (`Local → USB-C ADB → Ethernet → Home Wi-Fi <24ms`) ahead of a contiguous **Away / Mobile Sub-Cluster** (`WAN / 5G / Overlay VPN ≥24ms`), grouping co-located away devices by subnet prefix so tensors cross the internet link only once per token—and skips WAN tiers when the model fits in faster local/Home tiers.
-- **Gossiped Handshake & Roaming Failover**: Connecting to a single peer by IP, Tailscale hostname, or URL gossips co-located sub-cluster peers. When UDP heartbeats drop, nodes probe `alternateHosts` over HTTP `/api/mesh/status` and promote reachable addresses automatically.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-### Mesh Dashboard & P2P Model Distribution
-- **Worker Dashboard & Device Visualizer**: View live worker status, form-factor device silhouettes, and estimated layer-stack placement across peers.
-- **Persistent Mesh-Wide Renaming & Offline Tracking**: Rename devices across the cluster with persistent custom names and clear offline/unreachable state when a node drops.
-- **Automatic LAN Discovery & Direct Model Push**: UDP presence beacons (`50053`) paired with `/24` subnet sweeps, plus direct LAN GGUF transfer (`50054`) with live progress (`%`, `MB/s`) and `sync-ack` load confirmation.
+### ⟡ Unified Peer-to-Peer Mesh
+- **Instant Mode Switching** — Move between **Unified Mesh Pool**, **Passive Worker**, and **Local Only** without restarting.
+- **Equal-Peer Resource Pooling** — Devices lend memory over RPC (`50052`) while coordinating inference (`50051`) from any screen.
+- **Serial Mesh & Pre-Flight Checks** — Improved serial mesh inference with TCP pre-flight verification so offline peers are excluded gracefully.
+- **Headless Rust Daemon** — Run [`privatelm-mesh-daemon`](crates/privatelm-mesh-daemon/README.md) on dedicated Windows, Linux, or macOS workers with zero UI overhead.
 
-### Hermes-Lite Agent Harness & Idle-Aware Chug Queue
-- **Multi-Step ReAct Loop**: Local and mesh-pooled models invoke tools via `<tools>` and `<tool_call>` blocks, halting generation on `</tool_call>` with duplicate-call guardrails and intermediate `<tool_response>` compaction.
-- **5 Built-in Sandboxed Tools**: `workspace_files`, `web_search` (DuckDuckGo), `web_fetch` (clean Markdown), `memory_store` (Hive + `MEMORY.md` sync & startup ingestion), and `shell_exec` (`safe_readonly`, `ask_approval`, or `disabled`).
-- **Idle-Aware Background Chug Queue**: Schedule one-shot, recurring (`hourly`, `every_6h`, `daily`), or `watch_workspace` tasks that automatically pause during interactive chat (`PAUSED FOR CHAT`) and resume when idle.
-- **OpenAI-Compatible Agent Server (`:8080/v1`)**: Point any IDE or OpenAI SDK client to `privatelm-agent` or `privatelm-chug-queue`, or manage tasks, memory, and workspace via `/v1/agent/*`.
+</td>
+<td width="50%" valign="top">
 
-### Chat UX, Reasoning Controls & On-Device Mobile
-- **Reasoning Effort & Thinking Toggle**: Per-turn `Off` / `Low` / `Medium` / `High` effort selector and `<think>...</think>` visibility toggle.
-- **Context Compaction (`/compact`)**: Condenses long conversations into `<CONTEXT_SUMMARY>` while keeping recent turns intact and clearing KV cache slots.
-- **GGUF vs. LiteRT & Mobile Image Gen**: Separates multi-device GGUF models from Android on-device LiteRT models, alongside local Stable Diffusion support on Android.
+### ⟡ WAN / 5G Sub-Clusters & Roaming
+- **Cross-Network Pooling** — Unite LAN, USB-C ADB, Wi-Fi, 5G/LTE hotspots, and overlay VPNs (**Tailscale**, **WireGuard**, **ZeroTier**).
+- **Locality-Aware Ordering** — Places the **Home Sub-Cluster** (`<24 ms`) ahead of a contiguous **Away Sub-Cluster** (`≥24 ms`), grouped by subnet so tensors cross the internet only once per token—and skips WAN tiers when local memory suffices.
+- **Gossiped Handshake & Failover** — Connecting to one peer discovers its sub-cluster; when UDP heartbeats fade, nodes probe `alternateHosts` over HTTP `/api/mesh/status` and promote reachable IPs.
 
-## Get started
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-1. See [GitHub Releases](https://github.com/hoomanostovar/tessera/releases) for published downloads. The assets listed on each release are the builds available for that version.
-2. On the device that will run inference, open **Mesh Network** and choose **Unified Mesh Pool**. On a device you want to use as a worker, choose **Passive Worker**.
-3. Pair a worker and check its connection in Mesh Network. Then select a GGUF model in **Models** and load it on the device coordinating inference.
+### ⟡ Mesh Telemetry & P2P Sync
+- **Worker Dashboard & Silhouettes** — Live worker status, form-factor silhouettes, and estimated layer-stack placement across peers.
+- **Mesh-Wide Naming & Offline Tracking** — Persistent custom device names synced across the cluster, preserving offline visibility when a node sleeps.
+- **Direct LAN Model Push** — UDP beacons (`50053`) + `/24` sweeps paired with direct GGUF streaming (`50054`), live `MB/s` progress, and `sync-ack` confirmation.
 
-A successful connection check means the worker's port responded. It does not confirm that the model fits or that both devices run compatible versions of llama.cpp. The placement view is an estimate. For a first run, start with a small GGUF and one worker.
+</td>
+<td width="50%" valign="top">
 
-RPC splits a single model across devices. The app does not currently distribute separate chat requests across copies of a model. LiteRT models use Android's on-device runtime instead of the RPC pool.
+### ⟡ Hermes-Lite Agents & Chug Queue
+- **Multi-Step ReAct Loop** — Local and pooled models invoke tools via `<tools>` and `<tool_call>` blocks, halting on `</tool_call>` with duplicate-call guardrails and `<tool_response>` compaction.
+- **5 Sandboxed Tools** — `workspace_files`, `web_search`, `web_fetch`, `memory_store` (Hive + `MEMORY.md` sync & startup ingestion), and `shell_exec`.
+- **Idle-Aware Chug Queue** — One-shot, recurring (`hourly`, `every_6h`, `daily`), or `watch_workspace` tasks that pause (`PAUSED FOR CHAT`) when you chat and resume when idle.
+- **OpenAI Agent Server (`:8080/v1`)** — Connect IDEs or SDKs to `privatelm-agent`, `privatelm-chug-queue`, and `/v1/agent/*`.
 
-Use RPC and the app's mesh ports only on a trusted network. The RPC protocol does not authenticate peers.
+</td>
+</tr>
+</table>
 
-## Build from source
+### ◇ Chat Craft & On-Device Mobile
+- **Reasoning Effort & Thinking Toggle** — Choose `Off` · `Low` · `Medium` · `High` per turn and reveal or hide `<think>...</think>` traces.
+- **Context Compaction (`/compact`)** — Distills long conversations into `<CONTEXT_SUMMARY>` while keeping recent turns intact and clearing KV cache slots.
+- **GGUF, LiteRT & Mobile Diffusion** — Separates multi-device GGUF clusters from Android on-device LiteRT bundles, alongside local Stable Diffusion image generation on Android.
 
-Use a Flutter SDK with the desktop or Android toolchain installed. The [build workflow](.github/workflows/build-and-release.yml) shows how the repository builds and packages its targets.
+---
+
+## ◌ Quick Start
+
+1. Download the build for your devices from [**GitHub Releases**](https://github.com/hoomanostovar/tessera/releases).
+2. On the device coordinating inference, open **Mesh Network** and select **Unified Mesh Pool**. On helper devices, select **Passive Worker** (or run the headless Rust daemon).
+3. Pair a worker and verify its port check in **Mesh Network**, then select a GGUF model in **Models** and load it on the coordinator.
+
+> **Notes on behavior & trust**
+> - A port check confirms the worker's port responded; it does not guarantee the model fits or that `llama.cpp` versions match across peers. The placement view is an estimate—for a first run, start with a small GGUF and one worker.
+> - RPC splits a single model across devices; it does not distribute separate chat requests across independent model copies. LiteRT models use Android's on-device runtime instead of the RPC pool.
+> - Use RPC and mesh ports only on a trusted network; the RPC protocol does not authenticate peers.
+
+---
+
+<details>
+<summary><strong>🛠️ Build from Source (Windows & Android)</strong></summary>
+
+<br />
+
+Use a Flutter SDK with the desktop or Android toolchain installed. The [build workflow](.github/workflows/build-and-release.yml) shows how the repository builds and packages all targets.
 
 ### Windows
-
-Install the Visual Studio C++ desktop workload, CMake, and NuGet. Run these commands from the repository root:
+Install the Visual Studio C++ desktop workload, CMake, and NuGet. From the repository root:
 
 ```powershell
 flutter pub get
@@ -77,8 +135,7 @@ Copy-Item bin\* build\windows\x64\runner\Release\ -Force
 This stages the Flutter app and desktop engine together in `build/windows/x64/runner/Release/`. Run the app from that directory with its DLLs and data files. For an NVIDIA build, pass `-Cuda` to the engine script and install a compatible CUDA toolkit.
 
 ### Android
-
-Install the Android SDK, NDK, and a JDK. Configure release signing using [android/key.properties.example](android/key.properties.example). The Android app also builds a Stable Diffusion plugin. If its native source directory is empty, fetch the revision used by CI before building:
+Install the Android SDK, NDK, and a JDK. Configure release signing using [android/key.properties.example](android/key.properties.example). If the Stable Diffusion native source directory is empty, fetch the pinned revision used by CI before building:
 
 ```powershell
 $sd = 'local_plugins/sd_flutter_android/android/src/main/cpp/stable-diffusion.cpp'
@@ -92,12 +149,16 @@ flutter pub get
 flutter build apk --release
 ```
 
-The APK is written to `build/app/outputs/flutter-apk/app-release.apk`. For a private test build without a release key, the Gradle configuration accepts `PRIVATELM_ALLOW_DEBUG_RELEASE_SIGNING=true`. A debug-signed APK needs the same signing key as an existing installation to update it in place.
+The APK is written to `build/app/outputs/flutter-apk/app-release.apk`. For a private test build without a release key, set `PRIVATELM_ALLOW_DEBUG_RELEASE_SIGNING=true`. A debug-signed APK needs the same signing key as an existing installation to update it in place.
 
-The Android Vulkan build needs host shader tools, which the Linux CI job installs. For a build without the llama.cpp Vulkan backend, set `PRIVATELM_ANDROID_VULKAN=false` before building. ARM64 builds still include CPU inference and RPC in that configuration.
+The Android Vulkan build needs host shader tools (installed by the Linux CI job). To build without the `llama.cpp` Vulkan backend, set `PRIVATELM_ANDROID_VULKAN=false` before building; ARM64 builds still include CPU inference and RPC.
 
-## Project notes
+</details>
 
-- [Architecture and network ports](ARCHITECTURE.md)
-- [Build and run the headless Rust daemon](crates/privatelm-mesh-daemon/README.md)
-- [MIT license](LICENSE)
+---
+
+<div align="center">
+
+[Architecture & Ports](ARCHITECTURE.md) &nbsp;·&nbsp; [Headless Rust Daemon](crates/privatelm-mesh-daemon/README.md) &nbsp;·&nbsp; [MIT License](LICENSE)
+
+</div>
