@@ -6,7 +6,7 @@
 
 <br /><br />
 
-[![Release](https://img.shields.io/badge/Release-v1.4.0-6366f1?style=for-the-badge&logo=github&labelColor=0b1120)](https://github.com/hoomanostovar/tessera/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v1.4.1-6366f1?style=for-the-badge&logo=github&labelColor=0b1120)](https://github.com/hoomanostovar/tessera/releases/latest)
 [![Platforms](https://img.shields.io/badge/Windows_%7C_macOS_%7C_Linux_%7C_Android_%7C_iOS-38bdf8?style=for-the-badge&labelColor=0b1120)](https://github.com/hoomanostovar/tessera/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-a855f7?style=for-the-badge&labelColor=0b1120)](./LICENSE)
 
@@ -26,18 +26,18 @@
 
 ---
 
-## ◈ Latest Release · `v1.4.0`
+## ◈ Latest Release · `v1.4.1`
 
-Download the latest multiplatform builds from [**GitHub Releases (`v1.4.0`)**](https://github.com/hoomanostovar/tessera/releases/tag/v1.4.0):
+Download the latest multiplatform builds from [**GitHub Releases (`v1.4.0`)**](https://github.com/hoomanostovar/tessera/releases/tag/v1.4.1):
 
 | Platform | Inference & Role | Artifact |
 | :--- | :--- | :--- |
-| **Windows (x64)** | Vulkan · CUDA · CPU AVX2 &nbsp;·&nbsp; *Unified / Coordinator / Worker* | [`PrivateLM-Mesh-Windows-x64.zip`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/PrivateLM-Mesh-Windows-x64.zip) |
-| **Android (APK)** | Vulkan · CPU NEON · LiteRT &nbsp;·&nbsp; *Unified / Coordinator / Worker* | [`PrivateLM-Mesh-Android.apk`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/PrivateLM-Mesh-Android.apk) |
-| **macOS (Apple Silicon)** | Apple Metal &nbsp;·&nbsp; *Unified / Coordinator / Worker* | [`PrivateLM-Mesh-macOS.zip`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/PrivateLM-Mesh-macOS.zip) |
-| **Linux (x64)** | Vulkan · CUDA · CPU &nbsp;·&nbsp; *Unified / Coordinator / Worker* | [`PrivateLM-Mesh-Linux-x64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/PrivateLM-Mesh-Linux-x64.tar.gz) |
-| **Headless Rust Daemon** | Background worker & discovery &nbsp;·&nbsp; *Windows / Linux / macOS* | [`windows-x64.zip`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/privatelm-mesh-daemon-windows-x64.zip) · [`linux-x64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/privatelm-mesh-daemon-linux-x64.tar.gz) · [`macos-arm64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/privatelm-mesh-daemon-macos-arm64.tar.gz) |
-| **Standalone RPC Server** | `llama.cpp` RPC worker &nbsp;·&nbsp; *Linux / macOS* | [`rpc-server-linux-x64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/rpc-server-linux-x64.tar.gz) · [`rpc-server-macos-arm64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/rpc-server-macos-arm64.tar.gz) |
+| **Windows (x64)** | Vulkan · CUDA · CPU AVX2 &nbsp;·&nbsp; *Unified / Coordinator / Worker* | [`PrivateLM-Mesh-Windows-x64.zip`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.1/PrivateLM-Mesh-Windows-x64.zip) |
+| **Android (APK)** | Vulkan · CPU NEON · LiteRT &nbsp;·&nbsp; *Unified / Coordinator / Worker* | [`PrivateLM-Mesh-Android.apk`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.1/PrivateLM-Mesh-Android.apk) |
+| **macOS (Apple Silicon)** | Apple Metal &nbsp;·&nbsp; *Unified / Coordinator / Worker* | [`PrivateLM-Mesh-macOS.zip`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.1/PrivateLM-Mesh-macOS.zip) |
+| **Linux (x64)** | Vulkan · CUDA · CPU &nbsp;·&nbsp; *Unified / Coordinator / Worker* | [`PrivateLM-Mesh-Linux-x64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.1/PrivateLM-Mesh-Linux-x64.tar.gz) |
+| **Headless Rust Daemon** | Background worker & discovery &nbsp;·&nbsp; *Windows / Linux / macOS* | [`windows-x64.zip`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.1/privatelm-mesh-daemon-windows-x64.zip) · [`linux-x64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.1/privatelm-mesh-daemon-linux-x64.tar.gz) · [`macos-arm64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.1/privatelm-mesh-daemon-macos-arm64.tar.gz) |
+| **Standalone RPC Server** | `llama.cpp` RPC worker &nbsp;·&nbsp; *Linux / macOS* | [`rpc-server-linux-x64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.1/rpc-server-linux-x64.tar.gz) · [`rpc-server-macos-arm64.tar.gz`](https://github.com/hoomanostovar/tessera/releases/download/v1.4.1/rpc-server-macos-arm64.tar.gz) |
 
 <br />
 
