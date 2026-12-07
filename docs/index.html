@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tessera · PrivateLM-Mesh v1.4.0</title>
+  <meta name="description" content="A quiet constellation of your own devices—pooling memory and compute across desktops, laptops, tablets, and phones over LAN, USB-C, Wi-Fi, 5G, and overlay VPNs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050811;
+      --surface: rgba(15, 23, 42, 0.56);
+      --surface-hover: rgba(20, 30, 56, 0.72);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-glow: rgba(129, 140, 248, 0.35);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --sky: #38bdf8;
+      --indigo: #818cf8;
+      --violet: #c084fc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 18% 8%, rgba(56, 189, 248, 0.14), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 82% 16%, rgba(168, 85, 247, 0.14), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 50% 85%, rgba(99, 102, 241, 0.10), transparent 70%);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0 24px;
+      font-size: 0.9rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      font-size: 0.85rem;
+    }
+
+    .brand-gem {
+      width: 10px;
+      height: 10px;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, var(--sky), var(--violet));
+      box-shadow: 0 0 14px rgba(129, 140, 248, 0.8);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: #f8fafc; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .hero-banner {
+      width: 100%;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 80px rgba(2, 6, 23, 0.85), 0 0 60px rgba(99, 102, 241, 0.12);
+      display: block;
+    }
+
+    .hero-lead {
+      max-width: 720px;
+      margin: 26px auto 26px;
+      color: #cbd5e1;
+      font-size: 1.08rem;
+      font-weight: 300;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.26));
+      color: #f8fafc;
+      border: 1px solid rgba(129, 140, 248, 0.55);
+      box-shadow: 0 0 28px rgba(99, 102, 241, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 36px rgba(129, 140, 248, 0.4);
+      border-color: rgba(165, 180, 252, 0.85);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-glow);
+      transform: translateY(-1px);
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 64px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #f8fafc;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title span { color: var(--indigo); }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+    }
+
+    .constellation-img {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 60px rgba(2, 6, 23, 0.75);
+      display: block;
+    }
+
+    /* Glass Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      backdrop-filter: blur(14px);
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-glow);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 .glyph { color: var(--sky); font-weight: 400; }
+
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.91rem;
+      color: #cbd5e1;
+    }
+
+    .card li strong { color: #f8fafc; font-weight: 500; }
+
+    code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.84em;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: #bae6fd;
+    }
+
+    /* Downloads Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow-x: auto;
+      backdrop-filter: blur(14px);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    td a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+    }
+
+    td a:hover { color: #e0f2fe; text-decoration: underline; }
+
+    /* Bottom File Explorer */
+    .files-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .file-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .file-pill:hover {
+      border-color: var(--border-glow);
+      background: var(--surface-hover);
+    }
+
+    .file-pill span { color: var(--muted); font-size: 0.76rem; font-family: 'Inter', sans-serif; }
+
+    footer {
+      margin-top: 72px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer a { color: #a5b4fc; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topbar">
+      <a class="brand" href="#top"><span class="brand-gem"></span>TESSERA</a>
+      <div class="nav-links">
+        <a href="#constellation">Mesh</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#downloads">v1.4.0 Builds</a>
+        <a href="#files">Repository Files</a>
+      </div>
+    </nav>
+
+    <header id="top" class="hero">
+      <img class="hero-banner" src="./hero-banner.svg" alt="Tessera — PrivateLM-Mesh v1.4.0" />
+      <p class="hero-lead">
+        <em>Unite your desktops, laptops, tablets, and phones into a single sovereign inference mesh—pooling memory and compute over LAN, USB-C ADB, Wi-Fi, 5G, or overlay VPNs with zero cloud dependency.</em>
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#downloads">◈ Download v1.4.0</a>
+        <a class="btn btn-ghost" href="https://github.com/hoomanostovar/tessera">View on GitHub</a>
+        <a class="btn btn-ghost" href="#files">Browse Files ↓</a>
+      </div>
+    </header>
+
+    <section id="constellation" class="section">
+      <h2 class="section-title"><span>⊹</span> Locality-Aware Sub-Cluster Constellation</h2>
+      <p class="section-sub">Fast Home nodes pool first; Away 5G or Tailscale nodes join contiguously so activation tensors cross the internet link only once per token.</p>
+      <img class="constellation-img" src="./mesh-constellation.svg" alt="Home and Away Sub-Cluster Constellation" />
+    </section>
+
+    <section id="capabilities" class="section">
+      <h2 class="section-title"><span>⊹</span> Capabilities</h2>
+      <p class="section-sub">Everything built into <code>v1.4.0</code> across desktop, mobile, and headless worker nodes.</p>
+      <div class="grid">
+        <article class="card">
+          <h3><span class="glyph">⟡</span> Unified Peer-to-Peer Mesh</h3>
+          <ul>
+            <li><strong>Instant Mode Switching</strong> — Switch between <em>Unified Mesh Pool</em>, <em>Passive Worker</em>, and <em>Local Only</em> without restarting.</li>
+            <li><strong>Equal-Peer Pooling</strong> — Lend memory over RPC (<code>50052</code>) while coordinating inference (<code>50051</code>) from any device.</li>
+            <li><strong>Serial Mesh &amp; Pre-Flight</strong> — Improved serial mesh inference with TCP pre-flight verification before loading.</li>
+            <li><strong>Headless Rust Daemon</strong> — Run <code>privatelm-mesh-daemon</code> on dedicated Linux, macOS, or Windows workers.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3><span class="glyph">⟡</span> WAN / 5G &amp; Roaming Failover</h3>
+          <ul>
+            <li><strong>Cross-Network Pooling</strong> — Connect LAN, USB-C ADB, Wi-Fi, 5G/LTE hotspots, Tailscale, WireGuard, and ZeroTier peers.</li>
+            <li><strong>Locality-Aware Scheduling</strong> — Orders Home (<code>&lt;24 ms</code>) ahead of Away (<code>≥24 ms</code>) and skips WAN tiers when Home fits.</li>
+            <li><strong>Gossiped Handshake</strong> — Connecting to one peer discovers its co-located sub-cluster automatically.</li>
+            <li><strong>Roaming Failover</strong> — Probes <code>alternateHosts</code> over HTTP <code>/api/mesh/status</code> when UDP heartbeats fade.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3><span class="glyph">⟡</span> Telemetry &amp; P2P Model Sync</h3>
+          <ul>
+            <li><strong>Worker Dashboard</strong> — Live worker status, form-factor silhouettes, and estimated layer-stack placement.</li>
+            <li><strong>Mesh-Wide Naming</strong> — Persistent custom device names synced cluster-wide with clear offline tracking.</li>
+            <li><strong>Direct LAN Model Push</strong> — UDP beacons (<code>50053</code>) + <code>/24</code> sweeps with direct GGUF streaming (<code>50054</code>) and <code>sync-ack</code>.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3><span class="glyph">⟡</span> Hermes-Lite Agents &amp; Chug Queue</h3>
+          <ul>
+            <li><strong>Multi-Step ReAct Loop</strong> — Tool calls via <code>&lt;tool_call&gt;</code> with duplicate-call guardrails and response compaction.</li>
+            <li><strong>5 Sandboxed Tools</strong> — <code>workspace_files</code>, <code>web_search</code>, <code>web_fetch</code>, <code>memory_store</code> (with <code>MEMORY.md</code> startup ingestion), and <code>shell_exec</code>.</li>
+            <li><strong>Idle-Aware Chug Queue</strong> — Scheduled or workspace-watching tasks that pause for interactive chat and resume when idle.</li>
+            <li><strong>OpenAI Agent Server (<code>:8080/v1</code>)</strong> — Connect IDEs or SDKs to <code>privatelm-agent</code> and <code>privatelm-chug-queue</code>.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3><span class="glyph">◇</span> Chat Craft &amp; On-Device Mobile</h3>
+          <ul>
+            <li><strong>Reasoning Effort</strong> — Per-turn <code>Off</code> · <code>Low</code> · <code>Medium</code> · <code>High</code> selector and <code>&lt;think&gt;</code> trace toggle.</li>
+            <li><strong>Context Compaction (<code>/compact</code>)</strong> — Condenses long histories into <code>&lt;CONTEXT_SUMMARY&gt;</code> and clears KV cache slots.</li>
+            <li><strong>GGUF, LiteRT &amp; Diffusion</strong> — Separates multi-device GGUF clusters from Android LiteRT and local Stable Diffusion.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="downloads" class="section">
+      <h2 class="section-title"><span>◈</span> Latest Release · <code>v1.4.0</code></h2>
+      <p class="section-sub">Multiplatform builds published on <a href="https://github.com/hoomanostovar/tessera/releases/tag/v1.4.0" style="color:#93c5fd;">GitHub Releases</a>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Backend &amp; Role</th>
+              <th>Artifact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Windows (x64)</strong></td>
+              <td>Vulkan · CUDA · CPU AVX2 &nbsp;·&nbsp; Unified / Coordinator / Worker</td>
+              <td><a href="https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/PrivateLM-Mesh-Windows-x64.zip">PrivateLM-Mesh-Windows-x64.zip</a></td>
+            </tr>
+            <tr>
+              <td><strong>Android (APK)</strong></td>
+              <td>Vulkan · CPU NEON · LiteRT &nbsp;·&nbsp; Unified / Coordinator / Worker</td>
+              <td><a href="https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/PrivateLM-Mesh-Android.apk">PrivateLM-Mesh-Android.apk</a></td>
+            </tr>
+            <tr>
+              <td><strong>macOS (Apple Silicon)</strong></td>
+              <td>Apple Metal &nbsp;·&nbsp; Unified / Coordinator / Worker</td>
+              <td><a href="https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/PrivateLM-Mesh-macOS.zip">PrivateLM-Mesh-macOS.zip</a></td>
+            </tr>
+            <tr>
+              <td><strong>Linux (x64)</strong></td>
+              <td>Vulkan · CUDA · CPU &nbsp;·&nbsp; Unified / Coordinator / Worker</td>
+              <td><a href="https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/PrivateLM-Mesh-Linux-x64.tar.gz">PrivateLM-Mesh-Linux-x64.tar.gz</a></td>
+            </tr>
+            <tr>
+              <td><strong>Headless Rust Daemon</strong></td>
+              <td>Background worker &amp; discovery (Windows / Linux / macOS)</td>
+              <td>
+                <a href="https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/privatelm-mesh-daemon-windows-x64.zip">windows-x64.zip</a> ·
+                <a href="https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/privatelm-mesh-daemon-linux-x64.tar.gz">linux-x64.tar.gz</a> ·
+                <a href="https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/privatelm-mesh-daemon-macos-arm64.tar.gz">macos-arm64.tar.gz</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Standalone RPC Server</strong></td>
+              <td><code>llama.cpp</code> RPC worker (Linux / macOS)</td>
+              <td>
+                <a href="https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/rpc-server-linux-x64.tar.gz">rpc-server-linux-x64.tar.gz</a> ·
+                <a href="https://github.com/hoomanostovar/tessera/releases/download/v1.4.0/rpc-server-macos-arm64.tar.gz">rpc-server-macos-arm64.tar.gz</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="files" class="section">
+      <h2 class="section-title"><span>◌</span> Repository Files</h2>
+      <p class="section-sub">Explore the source tree on <code>main</code>.</p>
+      <div class="files-grid">
+        <a class="file-pill" href="https://github.com/hoomanostovar/tessera/tree/main/lib">lib/ <span>Flutter App</span></a>
+        <a class="file-pill" href="https://github.com/hoomanostovar/tessera/tree/main/crates/privatelm-mesh-daemon">crates/privatelm-mesh-daemon/ <span>Rust Daemon</span></a>
+        <a class="file-pill" href="https://github.com/hoomanostovar/tessera/tree/main/local_plugins">local_plugins/ <span>Native Bridges</span></a>
+        <a class="file-pill" href="https://github.com/hoomanostovar/tessera/tree/main/scripts">scripts/ <span>Engine Builds</span></a>
+        <a class="file-pill" href="https://github.com/hoomanostovar/tessera/tree/main/.github/workflows">workflows/ <span>CI &amp; Release</span></a>
+        <a class="file-pill" href="https://github.com/hoomanostovar/tessera/blob/main/ARCHITECTURE.md">ARCHITECTURE.md <span>Ports &amp; Design</span></a>
+        <a class="file-pill" href="https://github.com/hoomanostovar/tessera/blob/main/pubspec.yaml">pubspec.yaml <span>v1.4.0+19</span></a>
+        <a class="file-pill" href="https://github.com/hoomanostovar/tessera/blob/main/LICENSE">LICENSE <span>MIT</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Tessera (PrivateLM-Mesh) &nbsp;·&nbsp;
+        <a href="https://github.com/hoomanostovar/tessera">GitHub</a> &nbsp;·&nbsp;
+        <a href="https://github.com/hoomanostovar/tessera/releases">Releases</a> &nbsp;·&nbsp;
+        <a href="https://github.com/hoomanostovar/tessera/blob/main/ARCHITECTURE.md">Architecture</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
